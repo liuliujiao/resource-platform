@@ -1,0 +1,127 @@
+/* 去掉浏览器默认边距，方便自己控制布局 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  background-color: #ffffff;
+  color: #222;
+}
+
+/* 顶部栏：使用 sticky 实现滚动时吸顶 */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #ddd;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+#searchInput {
+  width: 260px;
+  padding: 8px 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+/* 主体布局：左右分栏 */
+.layout {
+  display: flex;
+  min-height: calc(100vh - 60px);
+}
+
+/* 左侧固定边栏 */
+.sidebar {
+  width: 180px;
+  padding: 16px;
+  background-color: #ffffff;
+  border-right: 1px solid #ddd;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.category-button {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fafafa;
+  cursor: pointer;
+  text-align: left;
+}
+
+.category-button:hover {
+  background-color: #eef3ff;
+}
+
+/* 右侧主内容区 */
+.main-content {
+  flex: 1;
+  padding: 20px;
+}
+
+/* 轮播占位区 */
+.carousel {
+  height: 120px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e8eefc;
+  border: 1px dashed #9bb3e0;
+  border-radius: 6px;
+}
+
+/* 资源列表 */
+.resource-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.resource-item {
+  padding: 14px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.resource-item h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.resource-item p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* 分页占位区 */
+.pagination {
+  margin-top: 20px;
+  padding: 12px;
+  text-align: center;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
